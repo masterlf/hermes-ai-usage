@@ -27,8 +27,8 @@ class ReleaseBuildTests(unittest.TestCase):
             self.assertEqual(first.read_bytes(), second.read_bytes())
             digest = hashlib.sha256(first.read_bytes()).hexdigest()
             self.assertEqual(
-                first_checksum.read_text(encoding="ascii"),
-                f"{digest}  {first.name}\n",
+                first_checksum.read_bytes(),
+                f"{digest}  {first.name}\n".encode("ascii"),
             )
             self.assertEqual(first_checksum.read_bytes(), second_checksum.read_bytes())
 

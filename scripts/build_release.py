@@ -56,7 +56,7 @@ def build(root: Path, output_dir: Path) -> tuple[Path, Path]:
     archive.write_bytes(buffer.getvalue())
     digest = hashlib.sha256(buffer.getvalue()).hexdigest()
     checksum = output_dir / "SHA256SUMS"
-    checksum.write_text(f"{digest}  {archive.name}\n", encoding="ascii")
+    checksum.write_bytes(f"{digest}  {archive.name}\n".encode("ascii"))
     return archive, checksum
 
 
